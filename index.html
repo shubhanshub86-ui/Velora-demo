@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>VELORA — Premium Finance Concept</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1b16;--gold:#d6b15e;--muted:#a9a49a;--line:#393328;--white:#f6f1e7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#3b2c12 0,transparent 35%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+#splash{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 38%,#3a2a10 0, #090909 48%);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .45s ease,visibility .45s ease}
+#splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{max-width:360px}.app-icon{width:112px;height:112px;margin:0 auto 24px;border:1px solid #b58a36;border-radius:30px;background:linear-gradient(145deg,#262015,#090909);display:grid;place-items:center;box-shadow:0 15px 50px #0009,inset 0 0 22px #d6b15e22;position:relative}
+.app-icon:before{content:"";position:absolute;inset:8px;border:1px solid #6b5428;border-radius:23px}.app-icon b{font-family:Georgia,serif;font-size:65px;color:var(--gold);font-weight:500}
+.splash-word{font-size:27px;letter-spacing:.25em;color:var(--gold);font-weight:800}.splash-sub{font-size:10px;letter-spacing:.22em;color:var(--muted);margin:7px 0 28px}
+header{position:sticky;top:0;z-index:5;background:#090909eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 5vw;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:.22em;color:var(--gold);font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:.25em;color:var(--muted);font-weight:500}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{cursor:pointer;border:1px solid var(--line);background:#171512;color:var(--white);padding:9px 13px;border-radius:12px;font-weight:600}button.active,button.primary{background:linear-gradient(135deg,#f0d58d,#b58a36);color:#17120a;border:0}
+main{max-width:1100px;margin:auto;padding:26px 5vw 90px}.screen{display:none}.screen.active{display:block}
+.hero{padding:35px 0 24px;display:grid;grid-template-columns:1.25fr .75fr;gap:25px;align-items:center}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.04;margin:12px 0}h2{font-size:26px;margin:0 0 14px}p{color:var(--muted)}.gold{color:var(--gold)}
+.panel{background:linear-gradient(145deg,#1a1916,#101010);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 15px 45px #0005}.seal{border:1px solid #79602d;border-radius:22px;padding:30px;text-align:center;background:linear-gradient(145deg,#211b0f,#0d0d0d)}.seal b{font-size:54px;color:var(--gold);display:block;letter-spacing:.08em}.seal span{letter-spacing:.25em;font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.tile{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:16px}.tile strong{display:block;font-size:19px;color:var(--gold);margin-bottom:4px}.notice{border-left:3px solid var(--gold);padding:12px 15px;background:#201b10;border-radius:8px;color:#e8d7ac;margin:18px 0;font-size:13px}
+label{display:block;margin:14px 0 6px;color:#d8d0c1}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0c0c0c;color:white;font:inherit}
+.result{font-size:30px;color:var(--gold);font-weight:800;margin-top:14px}.muted{color:var(--muted);font-size:12px}.offer{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}.tag{font-size:10px;color:var(--gold);border:1px solid #6b5428;padding:4px 8px;border-radius:30px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:20px 5vw;text-align:center;color:var(--muted);font-size:12px}
+.mobilebar{display:none}
+@media(max-width:700px){header{align-items:flex-start;gap:10px;flex-direction:column}nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}nav button{font-size:11px;padding:9px 4px}.hero{grid-template-columns:1fr;padding-top:24px}.seal{padding:18px}.seal b{font-size:42px}.grid{grid-template-columns:1fr 1fr}main{padding-top:20px}.mobilebar{display:block;position:fixed;bottom:0;left:0;right:0;background:#090909f2;border-top:1px solid var(--line);padding:10px 5vw;text-align:center;font-size:11px;color:var(--muted)}}
+</style></head>
+<body>
+<div id="splash"><div class="splash-inner"><div class="app-icon"><b>V</b></div><div class="splash-word">VELORA</div><div class="splash-sub">DREAM BIGGER • BORROW BETTER</div><p>Premium finance concept</p><button class="primary" onclick="enterDemo()">Enter Demo</button><div class="muted" style="margin-top:18px">Educational prototype • No real loan services</div></div></div>
+<header><div class="brand">VELORA<small>DREAM BIGGER • BORROW BETTER</small></div>
+<nav><button class="active" onclick="show('home',this)">Home</button><button onclick="show('dashboard',this)">Dashboard</button><button onclick="show('emi',this)">EMI Tool</button><button onclick="show('compare',this)">Compare</button></nav></header>
+<main>
+<section id="home" class="screen active"><div class="hero"><div><div class="eyebrow">A premium finance concept</div><h1>Make your next move <span class="gold">with clarity.</span></h1><p>VELORA is a design concept for a simpler, more transparent way to understand borrowing options. Explore the demo tools and learn what to compare before making a financial decision.</p><button class="primary" onclick="show('emi',document.querySelectorAll('nav button')[2])">Explore EMI tool</button></div><div class="seal"><b>V</b><span>EXPERIENCE THE FINER SIDE</span><p>Black • Gold • Clarity</p></div></div>
+<div class="grid"><div class="tile"><strong>01</strong>Understand EMI<p>Try an illustrative monthly-payment estimate.</p></div><div class="tile"><strong>02</strong>Compare carefully<p>Learn which fees and terms deserve attention.</p></div><div class="tile"><strong>03</strong>Stay informed<p>Never share OTPs or banking passwords.</p></div></div>
+<div class="notice">DEMO ONLY — VELORA is a fictional educational prototype. No real lenders, loan offers, applications, approvals, or financial services are connected.</div></section>
+<section id="dashboard" class="screen"><div class="eyebrow">Your overview</div><h2>Demo Dashboard</h2><p>This is a sample dashboard preview. It does not create an account or store personal information.</p><div class="grid"><div class="tile"><strong>₹0</strong>Active demo loans</div><div class="tile"><strong>—</strong>Application status</div><div class="tile"><strong>Private</strong>No personal data saved</div></div><div class="panel"><h2>Before considering a loan</h2><p>Check the annual interest rate, processing fee, total repayment, late-payment charges, lender identity, and repayment schedule. Read the full agreement before making any decision.</p></div></section>
+<section id="emi" class="screen"><div class="eyebrow">Learning calculator</div><h2>EMI Estimator</h2><p>Change the sample values to see how principal, interest, and tenure affect an estimated EMI.</p><div class="panel"><label>Example loan amount (₹)</label><input id="amount" type="number" min="1000" max="10000000" value="100000"><label>Illustrative annual interest (%)</label><input id="rate" type="number" min="0" max="40" step=".1" value="12"><label>Tenure (months)</label><input id="months" type="number" min="1" max="360" value="24"><div class="result" id="emiout">₹4,707</div><div class="muted">Estimated monthly payment • illustrative only</div><div class="notice">Actual lender calculations may differ due to fees, rate type, dates, and other terms. This is not a loan offer or approval.</div></div></section>
+<section id="compare" class="screen"><div class="eyebrow">Comparison learning guide</div><h2>Compare beyond the headline rate</h2><p>These are fictional examples, not real companies or available offers.</p><div class="panel"><div class="offer"><div><b>Sample Plan A</b><div class="muted">Fictional • lower sample rate, fee applies</div></div><span class="tag">SAMPLE ONLY</span></div><div class="offer"><div><b>Sample Plan B</b><div class="muted">Fictional • higher sample rate, no sample fee</div></div><span class="tag">SAMPLE ONLY</span></div><div class="offer"><div><b>Sample Plan C</b><div class="muted">Fictional • variable terms</div></div><span class="tag">SAMPLE ONLY</span></div></div><div class="grid"><div class="tile"><strong>APR</strong>Compare total annual cost, not just the advertised rate.</div><div class="tile"><strong>Fees</strong>Look for processing, service, and late fees.</div><div class="tile"><strong>Terms</strong>Check prepayment rules and repayment dates.</div></div></section>
+</main><footer>VELORA • Educational UI prototype • Not a lender, broker, or financial adviser.</footer><div class="mobilebar">VELORA DEMO • No real applications or personal-data collection</div>
+<script>
+function enterDemo(){document.getElementById('splash').classList.add('hidden')}
+function show(id,btn){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function calc(){let p=Number(document.getElementById('amount').value)||0,r=(Number(document.getElementById('rate').value)||0)/1200,n=Number(document.getElementById('months').value)||0;let e=r===0?(n?p/n:0):(n?p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):0);document.getElementById('emiout').textContent='₹'+Math.round(e).toLocaleString('en-IN')}
+['amount','rate','months'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script><script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
